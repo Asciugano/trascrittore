@@ -1,5 +1,3 @@
-from os.path import basename
-import sys
 import argparse
 import json
 import wave
@@ -70,6 +68,8 @@ def main():
         os.makedirs("results", exist_ok=True)
         base_name = os.path.splitext(os.path.basename(input_path))[0]
         output_path = os.path.join("results", f"{base_name}.txt")
+
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
 
     with open(output_path, "w") as f:
         f.write(text)
