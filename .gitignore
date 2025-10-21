@@ -1,0 +1,65 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+pip-wheel-metadata/
+*.log
+
+# === Virtual environment ===
+.venv/
+venv/
+env/
+ENV/
+
+# === macOS ===
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# === Audio e media files ===
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.aiff
+*.aif
+*.aac
+
+# === Risultati o file generati ===
+results/
+output/
+*.txt
+!README.md   # escludi i file di testo tranne README
+
+# === Modelli Vosk o AI ===
+assets/vosk-*/
+models/
+*.zip
+*.tar
+*.tar.gz
+
+# === Editor e IDE ===
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# === Ollama cache (se lo usi) ===
+/Volumes/HardDisk5TB/ollama/
+~/.ollama/
+
+# === Backup e temporanei ===
+*~
+*.bak
+*.tmp
+*.temp
