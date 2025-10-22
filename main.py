@@ -4,6 +4,9 @@ import wave
 from pydub import AudioSegment
 from vosk import Model, KaldiRecognizer
 import os
+import asyncio
+
+import download_model
 
 
 def convert_to_wav(file_path: str) -> str:
@@ -15,7 +18,9 @@ def convert_to_wav(file_path: str) -> str:
     return wav_path
 
 
-def transcribe_audio(file_path: str) -> str:
+async def transcribe_audio(file_path: str) -> str:
+    if not os.path.exists(os.path.join("assets", "vosk-it")):
+        await download_model.download_model()
     model_path = os.path.join("assets", "vosk-it")
     model = Model(model_path)
     recoglizer = KaldiRecognizer(model, 16000)
@@ -43,7 +48,7 @@ def transcribe_audio(file_path: str) -> str:
     return transcipr
 
 
-def main():
+async def main():
     parser = argparse.ArgumentParser(description="Trascrittore vocale")
     parser.add_argument(
         "input",
@@ -62,7 +67,7 @@ def main():
         raise Exception("file inesistente", input_path)
     else:
         print("Sto trascrivendo")
-        text = transcribe_audio(input_path)
+        text = await transcribe_audio(input_path)
 
     if output_path is None:
         os.makedirs("results", exist_ok=True)
@@ -78,4 +83,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
